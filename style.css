@@ -37,6 +37,11 @@ main {
   color: #24352f;
 }
 
+#card-counter {
+  margin: 0;
+  color: #24352f;
+}
+
 #next-button {
   padding: 10px 24px;
   font-size: 16px;

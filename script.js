@@ -15,7 +15,9 @@ let isShowingEnglish = true;
 // Shows the English word on the front of the current card.
 function showCurrentCard() {
   const cardWord = document.getElementById("card-word");
+  const cardCounter = document.getElementById("card-counter");
   cardWord.textContent = cards[currentCardIndex].english;
+  cardCounter.textContent = "Card " + (currentCardIndex + 1) + " of " + cards.length;
   isShowingEnglish = true;
 }
 
