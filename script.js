@@ -11,6 +11,8 @@ const cards = [
 
 let currentCardIndex = 0;
 let isShowingEnglish = true;
+let correctCount = 0;
+let wrongCount = 0;
 
 // Shows the English word on the front of the current card.
 function showCurrentCard() {
@@ -45,6 +47,22 @@ function showNextCard() {
   showCurrentCard();
 }
 
+// Updates the correct score and shows the next card.
+function markKnewIt() {
+  correctCount = correctCount + 1;
+  const score = document.getElementById("score");
+  score.textContent = "Score: " + correctCount + " correct, " + wrongCount + " wrong";
+  showNextCard();
+}
+
+// Updates the wrong score and shows the next card.
+function markDidntKnowIt() {
+  wrongCount = wrongCount + 1;
+  const score = document.getElementById("score");
+  score.textContent = "Score: " + correctCount + " correct, " + wrongCount + " wrong";
+  showNextCard();
+}
+
 showCurrentCard();
 
 const flashcard = document.getElementById("flashcard");
@@ -52,3 +70,9 @@ flashcard.addEventListener("click", flipCard);
 
 const nextButton = document.getElementById("next-button");
 nextButton.addEventListener("click", showNextCard);
+
+const knewButton = document.getElementById("knew-button");
+knewButton.addEventListener("click", markKnewIt);
+
+const didntKnowButton = document.getElementById("didnt-know-button");
+didntKnowButton.addEventListener("click", markDidntKnowIt);
