@@ -12,6 +12,13 @@ main {
   justify-content: center;
 }
 
+.card-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
 .flashcard {
   width: 320px;
   height: 200px;
@@ -28,4 +35,14 @@ main {
   margin: 0;
   font-size: 40px;
   color: #24352f;
+}
+
+#next-button {
+  padding: 10px 24px;
+  font-size: 16px;
+  color: #24352f;
+  background-color: #ffffff;
+  border: 2px solid #d8e2de;
+  border-radius: 8px;
+  cursor: pointer;
 }

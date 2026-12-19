@@ -9,28 +9,44 @@ const cards = [
   { english: "School", german: "Schule" }
 ];
 
+let currentCardIndex = 0;
 let isShowingEnglish = true;
 
-// Shows the English word on the front of the flashcard.
-function showFirstCard() {
+// Shows the English word on the front of the current card.
+function showCurrentCard() {
   const cardWord = document.getElementById("card-word");
-  cardWord.textContent = cards[0].english;
+  cardWord.textContent = cards[currentCardIndex].english;
+  isShowingEnglish = true;
 }
 
-// Flips the card between English and German words.
+// Flips the current card between English and German words.
 function flipCard() {
   const cardWord = document.getElementById("card-word");
 
   if (isShowingEnglish) {
-    cardWord.textContent = cards[0].german;
+    cardWord.textContent = cards[currentCardIndex].german;
     isShowingEnglish = false;
   } else {
-    cardWord.textContent = cards[0].english;
+    cardWord.textContent = cards[currentCardIndex].english;
     isShowingEnglish = true;
   }
 }
 
-showFirstCard();
+// Shows the next card, or returns to the first card at the end.
+function showNextCard() {
+  currentCardIndex = currentCardIndex + 1;
+
+  if (currentCardIndex === cards.length) {
+    currentCardIndex = 0;
+  }
+
+  showCurrentCard();
+}
+
+showCurrentCard();
 
 const flashcard = document.getElementById("flashcard");
 flashcard.addEventListener("click", flipCard);
+
+const nextButton = document.getElementById("next-button");
+nextButton.addEventListener("click", showNextCard);
