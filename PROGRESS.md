@@ -2,11 +2,11 @@
 
 ## Done
 
-- Feature 1: The page shows one flashcard with the English word on the front.
-- Feature 2: Clicking the card flips between the English word and German translation.
-- Feature 3: The Next button advances through cards and wraps to the first.
-- Feature 4: The card counter shows the current position out of eight cards.
-- Feature 5: The score buttons count correct and wrong answers and advance the card.
+1. [Done] Feature 1: Show one flashcard with the English word on the front.
+2. [Done] Feature 2: Flip the card to show the German translation and back.
+3. [Done] Feature 3: Advance with the Next button and wrap to the first card.
+4. [Done] Feature 4: Update the card counter to show the current position.
+5. [Done] Feature 5: Count correct and wrong answers and advance to the next card.
 
 ## Next
 
